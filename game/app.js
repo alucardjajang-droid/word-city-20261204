@@ -28,7 +28,6 @@
     feedback: { type: '', text: '' }
   };
 
-  // DOM helpers
   const $ = (id) => document.getElementById(id);
 
   function initIcons() {
@@ -81,11 +80,7 @@
   function dealDistrictRack() {
     const constraint = getActiveConstraint();
     const letters = Engine.dealRack(constraint.id);
-    state.rack = letters.map((letter, idx) => ({
-      id: idx,
-      letter,
-      used: false
-    }));
+    state.rack = letters.map((letter, idx) => ({ id: idx, letter, used: false }));
     state.spelledTileIds = [];
   }
 
@@ -112,7 +107,6 @@
       completedCityIds: completedIds
     });
 
-    // Attach click handlers to SVG pins
     const pins = $('world-map-stage').querySelectorAll('.map-pin');
     pins.forEach((pin) => {
       pin.addEventListener('click', () => {
@@ -128,7 +122,6 @@
       });
     });
 
-    // Render 3 summary cards
     const cardsHtml = Engine.CITIES.map((city, idx) => {
       const done = completedIds.includes(city.id);
       const active = idx === state.currentCityIndex;
@@ -140,8 +133,7 @@
             <span class="city-card-tag" style="background: ${city.accentSoft}; color: #2d1e14;">${statusLabel}</span>
           </div>
           <p class="city-card-meta">${city.subtitle} · ${city.wonderShort}</p>
-        </button>
-      `;
+        </button>`;
     }).join('');
     $('map-city-cards').innerHTML = cardsHtml;
 
@@ -186,7 +178,6 @@
           return `<button type="button" class="spell-tile" data-tile-id="${tile.id}" aria-label="Remove ${tile.letter}">${tile.letter}</button>`;
         })
         .join('');
-
       slotsEl.querySelectorAll('.spell-tile').forEach((btn) => {
         btn.addEventListener('click', () => {
           if (state.isAdvancing) return;
@@ -194,7 +185,6 @@
           removeSpelledTile(id);
         });
       });
-
       if (word.length >= 3) {
         const sc = Engine.scoreWord(word);
         $('spell-preview-reward').textContent =
@@ -209,10 +199,8 @@
       .map((tile) => `
         <button type="button" class="rack-tile ${tile.used ? 'is-used' : ''}" data-rack-id="${tile.id}" ${tile.used ? 'disabled' : ''} aria-label="Letter ${tile.letter}">
           ${tile.letter}
-        </button>
-      `)
+        </button>`)
       .join('');
-
     rackEl.querySelectorAll('.rack-tile').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (state.isAdvancing) return;
@@ -339,13 +327,7 @@
     state.isAdvancing = true;
     state.feedback = {
       type: 'success',
-      text:
-        res.word +
-        ' raised ' +
-        district.name +
-        '! +' +
-        score.total +
-        ' Coins' +
+      text: res.word + ' raised ' + district.name + '! +' + score.total + ' Coins' +
         (score.clever ? ' (Clever! Bonus +5)' : '')
     };
 
@@ -379,7 +361,6 @@
     } else {
       state.completedCities.push(record);
     }
-
     showScreen('city-complete');
     renderCityCompleteScreen(city, record);
   }
@@ -413,7 +394,6 @@
       renderFinalScreen();
       return;
     }
-    // Move to next incomplete city
     const nextIdx = Engine.CITIES.findIndex(
       (c) => !state.completedCities.some((done) => done.cityId === c.id)
     );
@@ -434,17 +414,13 @@
         <div class="gallery-city-card">
           <h4>${cityRec.cityName} — ${cityRec.wonder}</h4>
           ${cityRec.words
-            .map(
-              (w) => `
-                <div class="gallery-word-row">
-                  <span><strong>${w.word}</strong> (${w.districtName})</span>
-                  <span>+${w.coins}${w.clever ? ' Clever!' : ''}</span>
-                </div>
-              `
-            )
+            .map((w) => `
+              <div class="gallery-word-row">
+                <span><strong>${w.word}</strong> (${w.districtName})</span>
+                <span>+${w.coins}${w.clever ? ' Clever!' : ''}</span>
+              </div>`)
             .join('')}
-        </div>
-      `)
+        </div>`)
       .join('');
   }
 
@@ -466,7 +442,6 @@
   function handleKeydown(ev) {
     if (state.screen !== 'play' || state.isAdvancing) return;
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-
     const key = ev.key;
     if (/^[a-zA-Z]$/.test(key)) {
       const upper = key.toUpperCase();
@@ -477,7 +452,6 @@
       }
       return;
     }
-
     if (key === 'Backspace') {
       if (state.spelledTileIds.length > 0) {
         ev.preventDefault();
@@ -486,19 +460,16 @@
       }
       return;
     }
-
     if (key === 'Enter') {
       ev.preventDefault();
       submitSpelledWord();
       return;
     }
-
     if (key === 'Escape') {
       ev.preventDefault();
       clearSpelledWord();
       return;
     }
-
     if (key === ' ') {
       ev.preventDefault();
       shuffleRack();
@@ -517,7 +488,6 @@
     $('btn-new-rack').addEventListener('click', dealFreshRack);
     $('btn-next-city').addEventListener('click', advanceFromCityComplete);
     $('btn-complete-map').addEventListener('click', () => {
-      // Advance index to next city on map if any remain
       const nextIdx = Engine.CITIES.findIndex(
         (c) => !state.completedCities.some((done) => done.cityId === c.id)
       );
