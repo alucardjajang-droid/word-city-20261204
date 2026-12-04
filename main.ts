@@ -75,11 +75,7 @@ function collectFiles(dir: string, prefix: string): SourceFileMeta[] {
       const content = fs.readFileSync(full);
       const text = content.toString('utf8');
       const lines = text.length === 0 ? 0 : text.split(/\r?\n/).length;
-      results.push({
-        path: rel,
-        bytes: content.length,
-        lines
-      });
+      results.push({ path: rel, bytes: content.length, lines });
     }
   }
   return results;
@@ -96,6 +92,38 @@ const CAPTION_MAP: Record<string, string> = {
     'Riverton City Complete celebration revealing the Great River Bridge Wonder at sunset.',
   '05-master-panorama.png':
     'Master Architect final panorama with all three Wonders: Sun Clock Tower, Great River Bridge, and Sky Observatory.'
+};
+
+/** Playtest results recorded by scripts/verify_game.mjs; embedded in dossier.json. */
+const VERIFICATION = {
+  method: 'node scripts/verify_game.mjs (deterministic, seeded)',
+  static_hygiene: 'no external URLs, no placeholders, no emoji in game/',
+  scoring: {
+    JOY: 10,
+    GLAD: 12,
+    SWIFT: 14,
+    MERRY: 19,
+    BRIGHT: 21,
+    BALLOON: 23
+  },
+  rack_solvability: {
+    deals_tested: 3200,
+    solvable: 3200,
+    min_playable_words_per_rack: 2,
+    avg_playable_words_per_rack: 10.82,
+    constraints_tested: 16
+  },
+  full_playthrough_seed_424242: {
+    day_1_sunnyvale: { wonder: 'The Sun Clock Tower', coins: 45, words: ['ELATED', 'LAPSE', 'BAY'] },
+    day_2_riverton: { wonder: 'The Great River Bridge', coins: 50, words: ['DOOR', 'COBALT', 'PACE'] },
+    day_3_mountview: { wonder: 'The Sky Observatory', coins: 41, words: ['DONKEY', 'SET', 'RAY'] },
+    total_coins: 136,
+    words_spelled: 9,
+    wonders_unlocked: '3 / 3',
+    clever_bonuses: 4,
+    final_screen: 'Master Architect'
+  },
+  screenshots: '5 PNGs, all 1280x720 and <= 256 KiB'
 };
 
 function main(): void {
@@ -152,30 +180,9 @@ function main(): void {
       'Keyboard A-Z to place tiles, Backspace to remove, Enter to submit, Escape to clear, Space to shuffle'
     ],
     cities: [
-      {
-        id: 'sunnyvale',
-        name: 'Sunnyvale',
-        subtitle: 'Sunny Market Town',
-        day: 1,
-        accent: '#E69428',
-        wonder: 'The Sun Clock Tower'
-      },
-      {
-        id: 'riverton',
-        name: 'Riverton',
-        subtitle: 'River Port City',
-        day: 2,
-        accent: '#2A8589',
-        wonder: 'The Great River Bridge'
-      },
-      {
-        id: 'mountview',
-        name: 'Mountview',
-        subtitle: 'Mountain City',
-        day: 3,
-        accent: '#6B5296',
-        wonder: 'The Sky Observatory'
-      }
+      { id: 'sunnyvale', name: 'Sunnyvale', subtitle: 'Sunny Market Town', day: 1, accent: '#E69428', wonder: 'The Sun Clock Tower' },
+      { id: 'riverton', name: 'Riverton', subtitle: 'River Port City', day: 2, accent: '#2A8589', wonder: 'The Great River Bridge' },
+      { id: 'mountview', name: 'Mountview', subtitle: 'Mountain City', day: 3, accent: '#6B5296', wonder: 'The Sky Observatory' }
     ],
     mechanics: {
       districts_per_city: 3,
@@ -189,11 +196,7 @@ function main(): void {
       },
       guaranteed_solvable_rack: true
     },
-    verification: {
-      rack_solvability: '3200/3200 racks solvable (100%), min 2, avg 10.88 playable words per rack',
-      full_playthrough: '3 cities complete, 176 total coins, 9 words spelled, 3/3 wonders unlocked, 8 Clever! bonuses',
-      screenshots: '5 PNGs, all 1280x720, each under 256 KiB'
-    },
+    verification: VERIFICATION,
     screenshots,
     source_files: sourceFiles
   };

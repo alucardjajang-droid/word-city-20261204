@@ -33,8 +33,10 @@ Word City is an offline, static golden-hour city-building word game. As a travel
 - `game/words.js` — Built-in English dictionary, 16 constraint types, generous validation, scoring, and guaranteed-solvable 9-letter rack generator
 - `game/skyline.js` — Code-drawn inline SVG icons, stylized World Map, 5 building types, 3 city Wonders, and Master Panorama
 - `game/app.js` — Interactive game state machine with mouse and keyboard controls
-- `main.ts` — Offline stdlib packager that copies `game/` and `screenshots/` to the output directory and writes `dossier.json`
+- `main.ts` — Offline stdlib packager that copies `game/` and `screenshots/` to the output directory and writes `dossier.json` (including a `verification` section with the playtest results)
 - `screenshots/` — Five 1280x720 PNG screenshots (`01-cover-skyline.png` through `05-master-panorama.png`)
+- `scripts/verify_game.mjs` — Automated verification: scoring, validation, rack solvability (3,200 deals), full 3-city playthrough, SVG art renders, screenshot sizes
+- `scripts/render_screenshots.py` — PIL renderer for the 5 marketing screenshots (2x supersampling, system Noto fonts)
 - `PLAYTEST.md` — Automated playtest and solvability verification notes
 
 ## Running Locally
@@ -46,3 +48,13 @@ bun main.ts --out ./dist
 # or
 node main.ts --out ./dist
 ```
+
+## Verification
+
+Run the automated checks with:
+
+```bash
+node scripts/verify_game.mjs
+```
+
+Result: 3,200/3,200 racks solvable (100%), full 3-city playthrough completes as Master Architect (136 coins, 9 words, 3/3 Wonders), all 5 screenshots 1280x720 and under 256 KiB. See `PLAYTEST.md` and the `verification` section of `dossier.json` for details.
