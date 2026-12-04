@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word City — Build a City One Word at a Time</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- SCREEN 1: TITLE & WORLD MAP -->
+    <section id="screen-map" class="screen is-active" aria-labelledby="game-title">
+      <header class="map-header">
+        <div class="brand-lockup">
+          <span class="brand-badge" id="map-compass-icon"></span>
+          <div>
+            <h1 id="game-title" class="serif-title">Word City</h1>
+            <p class="subtitle">Build a city one word at a time</p>
+          </div>
+        </div>
+        <div class="map-stats">
+          <div class="pill-stat">
+            <span class="pill-icon" id="map-coin-icon"></span>
+            <span id="map-total-coins">0</span>
+            <span class="pill-label">Coins</span>
+          </div>
+          <div class="pill-stat">
+            <span class="pill-icon" id="map-star-icon"></span>
+            <span id="map-wonders-count">0 / 3</span>
+            <span class="pill-label">Wonders</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="world-map-stage" class="map-stage"></div>
+
+      <footer class="map-footer">
+        <div id="map-city-cards" class="city-cards-row"></div>
+        <div class="map-cta-wrap">
+          <button id="btn-start-journey" class="btn btn-primary btn-large" type="button">
+            Start in Sunnyvale
+          </button>
+          <p class="cta-note">Click any city pin or press Start to build its districts.</p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE PLAY -->
+    <section id="screen-play" class="screen" aria-label="Word City Play Screen">
+      <header class="play-hud">
+        <button id="btn-back-map" class="btn btn-ghost" type="button">
+          <span id="hud-map-icon" class="btn-icon"></span>
+          World Map
+        </button>
+
+        <div class="hud-city-block">
+          <span id="hud-day-badge" class="day-badge">DAY 1 OF 3</span>
+          <h2 id="hud-city-name" class="serif-title hud-city-title">Sunnyvale</h2>
+        </div>
+
+        <div class="hud-progress-block">
+          <div class="progress-meta">
+            <span id="hud-district-step">District 1 of 3</span>
+            <span id="hud-buildings-count">0 / 3 Buildings</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hud-coins-pill">
+          <span id="hud-coin-icon" class="pill-icon"></span>
+          <span id="hud-coins-value">0</span>
+          <span class="pill-label">Coins</span>
+        </div>
+      </header>
+
+      <main class="play-workspace">
+        <div class="play-top-grid">
+          <!-- Left: District Request Card -->
+          <div id="district-card" class="district-card">
+            <div class="district-card-top">
+              <span id="district-category-pill" class="category-pill">Meaning</span>
+              <span id="district-name-label" class="district-name">Market Square</span>
+            </div>
+            <p id="district-prompt" class="district-prompt">Spell a word that means HAPPY</p>
+            <p id="district-hint" class="district-hint">Any matching word raises this building — creativity pays!</p>
+            <div class="district-building-tag">
+              <span id="district-building-icon" class="btn-icon"></span>
+              <span>Raises: <strong id="district-building-name">Market Stall</strong></span>
+            </div>
+          </div>
+
+          <!-- Right: Spell Area + Tile Rack -->
+          <div class="builder-panel">
+            <div class="spell-header">
+              <span class="spell-label">Your Word</span>
+              <span id="spell-preview-reward" class="reward-preview"></span>
+            </div>
+
+            <div id="spell-slots" class="spell-slots" aria-live="polite">
+              <span class="spell-placeholder">Click letters below or type on your keyboard</span>
+            </div>
+
+            <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite"></div>
+
+            <div id="letter-rack" class="letter-rack" role="group" aria-label="9-letter tile rack"></div>
+
+            <div class="action-row">
+              <button id="btn-submit-word" class="btn btn-primary" type="button">
+                <span id="submit-check-icon" class="btn-icon"></span>
+                Build Word
+              </button>
+              <button id="btn-clear-word" class="btn btn-secondary" type="button">
+                <span id="clear-icon" class="btn-icon"></span>
+                Clear
+              </button>
+              <button id="btn-shuffle-rack" class="btn btn-secondary" type="button">
+                <span id="shuffle-icon" class="btn-icon"></span>
+                Shuffle
+              </button>
+              <button id="btn-new-rack" class="btn btn-ghost" type="button">
+                <span id="refresh-icon" class="btn-icon"></span>
+                New Rack
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom: Persistent Golden-Hour Skyline -->
+        <div class="skyline-panel">
+          <div id="play-skyline-stage" class="skyline-stage"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- SCREEN 3: CITY COMPLETE / WONDER REVEAL -->
+    <section id="screen-city-complete" class="screen" aria-label="City Complete Celebration">
+      <div class="complete-card">
+        <div class="complete-badge" id="complete-spark-icon"></div>
+        <span class="complete-kicker">CITY COMPLETE</span>
+        <h2 id="complete-wonder-title" class="serif-title complete-title">The Sun Clock Tower</h2>
+        <p id="complete-subtitle" class="complete-subtitle">Sunnyvale glows at golden hour with its new Wonder.</p>
+
+        <div class="complete-metrics">
+          <div class="metric-box">
+            <span class="metric-val" id="complete-day-coins">+0</span>
+            <span class="metric-lbl">Day Coins</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" id="complete-total-coins">0</span>
+            <span class="metric-lbl">Total Coins</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val" id="complete-words-count">3</span>
+            <span class="metric-lbl">Buildings Raised</span>
+          </div>
+        </div>
+
+        <div id="complete-words-list" class="complete-words-list"></div>
+
+        <div class="complete-actions">
+          <button id="btn-next-city" class="btn btn-primary btn-large" type="button">Travel to Riverton</button>
+          <button id="btn-complete-map" class="btn btn-secondary" type="button">View World Map</button>
+        </div>
+      </div>
+
+      <div id="complete-skyline-stage" class="skyline-stage complete-skyline-stage"></div>
+    </section>
+
+    <!-- SCREEN 4: MASTER ARCHITECT FINAL -->
+    <section id="screen-final" class="screen" aria-label="Master Architect Final Screen">
+      <header class="final-header">
+        <div id="final-trophy-icon" class="final-trophy"></div>
+        <span class="complete-kicker">ALL 3 WONDERS UNLOCKED</span>
+        <h2 class="serif-title final-title">Master Architect</h2>
+        <p class="subtitle">You raised Sunnyvale, Riverton, and Mountview one word at a time.</p>
+      </header>
+
+      <div class="final-stats-grid">
+        <div class="metric-box">
+          <span class="metric-val" id="final-total-coins">0</span>
+          <span class="metric-lbl">Total Coins</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val" id="final-words-spelled">9</span>
+          <span class="metric-lbl">Words Spelled</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val" id="final-wonders-unlocked">3 / 3</span>
+          <span class="metric-lbl">Wonders Unlocked</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val" id="final-clever-bonuses">0</span>
+          <span class="metric-lbl">Clever! Bonuses</span>
+        </div>
+      </div>
+
+      <div id="final-panorama-stage" class="skyline-stage final-panorama"></div>
+
+      <div id="final-gallery" class="final-gallery"></div>
+
+      <div class="final-actions">
+        <button id="btn-play-again" class="btn btn-primary btn-large" type="button">Play Again (New Requests)</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="skyline.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
