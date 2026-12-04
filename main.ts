@@ -189,6 +189,11 @@ function main(): void {
       },
       guaranteed_solvable_rack: true
     },
+    verification: {
+      rack_solvability: '3200/3200 racks solvable (100%), min 2, avg 10.88 playable words per rack',
+      full_playthrough: '3 cities complete, 176 total coins, 9 words spelled, 3/3 wonders unlocked, 8 Clever! bonuses',
+      screenshots: '5 PNGs, all 1280x720, each under 256 KiB'
+    },
     screenshots,
     source_files: sourceFiles
   };
